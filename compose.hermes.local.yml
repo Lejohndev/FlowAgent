@@ -1,0 +1,33 @@
+# Local Windows Docker Compose configuration for Hermes Agent
+# Builds from the local Dockerfile and runs gateway + supervised web dashboard
+# in a single s6-supervised container (recommended for Docker Desktop on Windows).
+#
+# Usage:
+#   docker compose -f compose.hermes.local.yml up -d --build
+#   docker compose -f compose.hermes.local.yml logs -f
+#   docker compose -f compose.hermes.local.yml down
+
+services:
+  hermes:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: hermes-agent:local
+    container_name: hermes
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    volumes:
+      - "${USERPROFILE}/.hermes:/opt/data"
+    ports:
+      - "127.0.0.1:9119:9119"
+      - "127.0.0.1:8642:8642"
+    environment:
+      - HERMES_UID=10000
+      - HERMES_GID=10000
+      - HERMES_DASHBOARD=1
+      - HERMES_DASHBOARD_HOST=0.0.0.0
+      - HERMES_DASHBOARD_PORT=9119
+      - API_SERVER_ENABLED=true
+      - API_SERVER_HOST=0.0.0.0
+    command: ["gateway", "run"]
