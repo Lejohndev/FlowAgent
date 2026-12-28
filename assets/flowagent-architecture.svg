@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" role="img" aria-label="FlowAgent Closed-Loop Architecture Diagram">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#111318"/>
+      <stop offset="100%" stop-color="#0B0D11"/>
+    </linearGradient>
+    <linearGradient id="nodeDark" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#252830"/>
+      <stop offset="100%" stop-color="#1D2027"/>
+    </linearGradient>
+    <linearGradient id="nodeHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E357A"/>
+      <stop offset="100%" stop-color="#152454"/>
+    </linearGradient>
+    <filter id="glowBlue" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#4A8BFF" flood-opacity="0.28"/>
+    </filter>
+    <style>
+      .title { font-family: Georgia, "Times New Roman", serif; font-size: 18px; fill: #F3F4F6; font-weight: 500; text-anchor: middle; }
+      .sub { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; fill: #B8C0CC; font-style: italic; text-anchor: middle; }
+      .sub-hl { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; fill: #DCE8FF; font-style: italic; text-anchor: middle; }
+      .sub-plain { font-family: Georgia, "Times New Roman", serif; font-size: 13.5px; fill: #9CA3AF; text-anchor: middle; }
+      .badge-text { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; fill: #E5E7EB; font-style: italic; text-anchor: middle; }
+      .badge-plain { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; fill: #9CA3AF; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <!-- Outer rounded card -->
+  <rect x="10" y="10" width="940" height="370" rx="24" fill="url(#bgGrad)" stroke="#1E222B" stroke-width="1.5"/>
+
+  <!-- Top-Left: FlowAgent Core (MCP Client) -->
+  <rect x="46" y="56" width="218" height="98" rx="49" fill="url(#nodeDark)" stroke="#3B404D" stroke-width="1.3"/>
+  <text x="155" y="99" class="title">FlowAgent Core</text>
+  <text x="155" y="123" class="sub">LLM · MCP Client</text>
+
+  <!-- Top-Center (Highlighted): Analytics & Skill Bundle -->
+  <rect x="371" y="56" width="218" height="98" rx="49" fill="url(#nodeHighlight)" stroke="#68A8FF" stroke-width="1.6" filter="url(#glowBlue)"/>
+  <text x="480" y="99" class="title">Analytics Bundle</text>
+  <text x="480" y="123" class="sub-hl">pharma-kpi · plugin.json</text>
+
+  <!-- Top-Right: ERP / DMS / Data Hub (MCP Server) -->
+  <rect x="696" y="56" width="218" height="98" rx="49" fill="url(#nodeDark)" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="805" y="99" class="title">ERP &amp; Data Hub</text>
+  <text x="805" y="123" class="sub">MCP Server · Excel/DB</text>
+
+  <!-- Bottom-Right: Dashboard & Telegram -->
+  <rect x="696" y="236" width="218" height="98" rx="49" fill="url(#nodeDark)" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="805" y="279" class="title">UI &amp; Channels</text>
+  <text x="805" y="303" class="sub">Dashboard · Telegram</text>
+
+  <!-- Bottom-Left: Agent Runtime -->
+  <rect x="46" y="236" width="218" height="98" rx="49" fill="url(#nodeDark)" stroke="#3B404D" stroke-width="1.3"/>
+  <text x="155" y="279" class="title">Agent Runtime</text>
+  <text x="155" y="303" class="sub-plain">Hooks · Memory · Cron</text>
+
+  <!-- Connector 1: Top-Left -> Top-Center (stdio) -->
+  <line x1="270" y1="105" x2="283" y2="105" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <rect x="284" y="91" width="66" height="28" rx="14" fill="#1F222A" stroke="#2D323E" stroke-width="1"/>
+  <text x="317" y="109" class="badge-text">stdio</text>
+  <line x1="352" y1="105" x2="361" y2="105" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M359 99 L366 105 L359 111" fill="none" stroke="#D1D5DB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Connector 2: Top-Center -> Top-Right (OAuth / API) -->
+  <line x1="595" y1="105" x2="608" y2="105" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <rect x="609" y="91" width="66" height="28" rx="14" fill="#1F222A" stroke="#2D323E" stroke-width="1"/>
+  <text x="642" y="109" class="badge-text">OAuth</text>
+  <line x1="677" y1="105" x2="686" y2="105" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M684 99 L691 105 L684 111" fill="none" stroke="#D1D5DB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Connector 3: Top-Right -> Bottom-Right (dotted vertical down) -->
+  <line x1="805" y1="164" x2="805" y2="225" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="M799 221 L805 228 L811 221" fill="none" stroke="#D1D5DB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Connector 4: Bottom-Right -> Bottom-Left (Webhook / context) -->
+  <line x1="688" y1="285" x2="572" y2="285" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <rect x="392" y="271" width="176" height="28" rx="14" fill="#1F222A" stroke="#2D323E" stroke-width="1"/>
+  <text x="480" y="289" class="badge-plain">Webhook / context</text>
+  <line x1="388" y1="285" x2="274" y2="285" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M279 279 L272 285 L279 291" fill="none" stroke="#D1D5DB" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Connector 5: Bottom-Left -> Top-Left (solid blue return arrow) -->
+  <line x1="155" y1="226" x2="155" y2="167" stroke="#5B9BF8" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M149 172 L155 164 L161 172" fill="none" stroke="#5B9BF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
